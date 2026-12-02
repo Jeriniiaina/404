@@ -42,3 +42,11 @@ def tentative(objets, K, V, rng, scores=None, T=None):
         sac.append(j)
         poids += objets[j][0]
         valeur += objets[j][1]
+
+def solveur_budget(objets, K, V, budget, graine):
+    rng = random.Random(graine)
+    for _ in range(budget):
+        t = tentative(objets, K, V, rng)
+        if t is not None:
+            return "OUI", t
+    return "INCONNU", None
