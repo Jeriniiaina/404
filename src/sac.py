@@ -11,8 +11,23 @@ def valider(objets, K, V, indices):
     valeur = sum(objets[i][1] for i in indices)
     return poids <= K and valeur >= V
 
-def choisir(candidats,rng):
-    return rng.choice(candidats)
+def choisir(candidats, rng, scores=None, T=None):
+    u = rng.random()
+    if scores is None:
+        return candidats[int(u * len(candidats))]    
+    qs = [scores[j] for j in candidats]
+    m = max(qs)
+    if T == 0:
+        best = [j for j, q in zip(candidats, qs) if q == m]
+        return best[int(u * len(best))]
+    a = [math.exp(( q - m ) / T) for q in qs]
+    total = sum(a)
+    cumul = 0.0
+    for j, aj in zip(candidats, a):
+        cumul += aj / total
+        if cumul > u:
+            return j
+    return candidats[-1]
 
 def tentative(objets, K, V, rng, scores=None, T=None):
     sac, poids, valeur = [], 0, 0
