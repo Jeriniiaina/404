@@ -21,7 +21,7 @@ class RngFixe:
 j = choisir([0, 1, 2], RngFixe(0.60), dens, T)
 print("u = 0.60 ->", "ABC"[j])
 
-# ---------- Q6a : fréquences observées vs probabilités ----------
+# ---------- Q6a : fréquences observées vs probabilités hehe----------
 print("\n=== Q6a : vérification du tirage pondéré ===")
 rng = random.Random(101)
 N = 100000
